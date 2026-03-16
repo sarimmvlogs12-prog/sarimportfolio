@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EREN (SARIMBBY) | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --accent: #ffffff;
+            --bg: #050505;
+        }
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('Red Black Modern Technology Presentation.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        .font-sync { font-family: 'Syncopate', sans-serif; }
+
+        #cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        #cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+        }
+
+        .panel {
+            position: fixed;
+            top: 0;
+            height: 100vh;
+            width: 50%;
+            background: #0a0a0a;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-color: #1a1a1a;
+        }
+        .panel-left { left: 0; border-right-width: 1px; }
+        .panel-right { right: 0; border-left-width: 1px; }
+
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 60s linear infinite;
+        }
+
+        .marquee-track-reverse {
+            display: flex;
+            width: max-content;
+            animation: scroll-reverse 40s linear infinite;
+        }
+
+        .marquee-track:hover, .marquee-track-reverse:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scroll-reverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .project-card {
+            width: 320px;
+            height: 420px;
+            margin: 0 12px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            filter: grayscale(0.2) brightness(0.6);
+            transition: filter 0.5s, transform 0.5s, border-color 0.5s;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            background-color: #111; 
+        }
+
+        .project-card:hover {
+            filter: grayscale(0) brightness(1);
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-8px);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+        }
+
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-glow"></div>
+
+    <div class="panel panel-left" id="doorLeft">
+        <h2 class="font-sync text-4xl opacity-10 translate-x-1/2 tracking-[1em]">SARI</h2>
+    </div>
+    <div class="panel panel-right" id="doorRight">
+        <h2 class="font-sync text-4xl opacity-10 -translate-x-1/2 tracking-[1em]">MBBY</h2>
+    </div>
+
+    <div id="gate-ui" class="fixed inset-0 z-[101] flex flex-col items-center justify-center text-center p-6 bg-[#050505]">
+        <h1 class="font-sync text-2xl md:text-3xl font-bold tracking-[0.3em] mb-12 opacity-30 uppercase">Welcome to Eren's World</h1>
+        <button onclick="unlock()" class="group relative px-16 py-5 bg-white text-black font-sync text-xs tracking-[0.3em] rounded-sm overflow-hidden transition-all hover:bg-gray-200 active:scale-95">
+            START
+        </button>
+    </div>
+
+    <div id="contact-modal" class="modal-overlay" onclick="closeContact()">
+        <div class="max-w-md w-full border border-purple-500/20 bg-zinc-900/40 p-12 rounded-2xl text-center backdrop-blur-md" onclick="event.stopPropagation()">
+            <h3 class="font-sync text-2xl mb-10 tracking-tighter text-purple-400">CONTACT</h3>
+            <div class="space-y-8 text-sm font-sync tracking-widest">
+                <div class="group">
+                    <p class="text-gray-500 text-[9px] mb-2 uppercase opacity-50">Discord ID</p>
+                    <p class="text-white text-lg">sarimbby</p>
+                </div>
+                <div class="group">
+                    <p class="text-gray-500 text-[9px] mb-2 uppercase opacity-50">Twitter Handle</p>
+                    <p class="text-white text-lg">mohdsarim0</p>
+                </div>
+            </div>
+            <p class="mt-12 text-[8px] text-gray-600 tracking-[0.5em] uppercase">Click anywhere to close</p>
+        </div>
+    </div>
+
+    <div id="experience-modal" class="modal-overlay" onclick="closeExperience()">
+        <div class="max-w-2xl w-full border border-purple-500/20 bg-zinc-900/40 p-10 md:p-16 rounded-2xl backdrop-blur-md" onclick="event.stopPropagation()">
+            <h3 class="font-sync text-2xl mb-12 tracking-tighter text-purple-400 text-center uppercase">Experience</h3>
+            
+            <div class="space-y-10">
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-1 h-1 bg-purple-500 rounded-full mt-2 shrink-0"></div>
+                        <p class="text-gray-200 text-sm md:text-base leading-relaxed">Worked as a Designer for an Indian company.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-1 h-1 bg-purple-500 rounded-full mt-2 shrink-0"></div>
+                        <p class="text-gray-200 text-sm md:text-base leading-relaxed">Worked as an Animator for an NGO.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-1 h-1 bg-purple-500 rounded-full mt-2 shrink-0"></div>
+                        <p class="text-gray-200 text-sm md:text-base leading-relaxed">
+                            Currently working as a moderator in 
+                            <a href="https://x.com/" target="_blank" class="text-purple-400 underline decoration-purple-500/30 hover:decoration-purple-500 hover:text-white transition-all">RoboX</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="h-[1px] w-full bg-white/5"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-gray-500 text-[9px] mb-3 uppercase font-sync tracking-widest opacity-50">Mastery</p>
+                        <p class="text-white text-sm">Photoshop / After Effects</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-[9px] mb-3 uppercase font-sync tracking-widest opacity-50">Expanding</p>
+                        <p class="text-white text-sm">Blender & Web Development</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mt-16 text-[8px] text-gray-600 tracking-[0.5em] uppercase text-center">Click anywhere to close</p>
+        </div>
+    </div>
+
+    <div id="expanded-view" class="modal-overlay" onclick="closeExpanded()">
+        <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="expanded-img" src="" class="w-full h-auto max-h-[75vh] object-contain rounded-lg shadow-2xl mb-10 border border-white/10 hidden">
+            <video id="expanded-video" src="" autoplay muted loop playsinline class="w-full h-auto max-h-[75vh] object-contain rounded-lg shadow-2xl mb-10 border border-white/10 hidden"></video>
+            
+            <a id="project-link" href="#" target="_blank" class="px-10 py-4 border border-purple-500/50 text-purple-400 font-sync text-[11px] tracking-[0.3em] hover:bg-purple-500 hover:text-white transition-all duration-300 rounded-full">
+                VIEW ON TWITTER
+            </a>
+            <p class="mt-10 text-gray-500 font-sync text-[9px] tracking-[0.5em] uppercase opacity-50">Click outside to close</p>
+        </div>
+    </div>
+
+    <main id="main-content" class="opacity-0 invisible">
+        <nav class="fixed top-0 left-0 w-full p-8 flex justify-between items-center z-50">
+            <div class="font-sync font-bold text-xl tracking-tighter">SBY</div>
+            <div class="flex gap-6 text-[10px] tracking-widest font-sync text-gray-500">
+                <a href="https://x.com/MohdSarim0" target="_blank" class="hover:text-white transition-colors">WORKS</a>
+                <a href="javascript:void(0)" onclick="showExperience()" class="hover:text-white transition-colors">EXPERIENCE</a>
+                <a href="javascript:void(0)" onclick="showContact()" class="hover:text-white transition-colors">CONTACT</a>
+            </div>
+        </nav>
+
+        <section id="hero-branding" class="min-h-screen flex flex-col items-center justify-center pt-24 pb-12">
+            <div class="max-w-6xl w-full text-center px-6 mb-12 relative z-10">
+                <h1 class="font-sync text-5xl md:text-8xl lg:text-9xl font-bold mb-8 tracking-tighter leading-none" id="mainTitle">
+                    EREN <span class="block md:inline-block md:ml-4 text-purple-500/80">( SARIMBBY )</span>
+                </h1>
+                <div class="space-y-6 opacity-0 translate-y-10" id="heroDetails">
+                    <p class="text-white font-sync text-sm md:text-xl tracking-[0.3em] uppercase">
+                        Web3 Artist • 3D Animator • Digital Creator
+                    </p>
+                    <div class="h-[1px] w-32 bg-purple-500/30 mx-auto"></div>
+                    <p class="text-gray-400 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed px-4">
+                        Creating arts, animated videos and part-time 3D artist.
+                    </p>
+                </div>
+            </div>
+
+            <div class="marquee-container opacity-0 z-10" id="marqueeSection1">
+                <p class="font-sync text-[8px] tracking-[1em] text-gray-600 mb-4 ml-8 uppercase">Genesis & Animations</p>
+                <div class="marquee-track" id="marqueeTrack1">
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2003808249632674043?s=20" style="background-image: url('1.png')"></div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1998442959516348928?s=20" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665585/1_an7kga.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665585/1_an7kga.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1871219566057308435?s=20" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/3_ffrgab.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/3_ffrgab.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1965752625602719751?s=20" style="background-image: url('2.jpg')"></div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665589/2_gz8aht.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665589/2_gz8aht.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1876996891449164097?s=20" data-video="4.1.png">
+                        <video src="4.1.png" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1950472406109475316?s=20" style="background-image: url('3.jpg')"></div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1830517037275222109?s=20" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/5_tdk6hn.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/5_tdk6hn.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2016472644279754771?s=20" style="background-image: url('4.jpg')"></div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2022969936331612406?s=20" style="background-image: url('5.jpg')"></div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1970216020024365062?s=20" style="background-image: url('6.jpg')"></div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2003808249632674043?s=20" style="background-image: url('1.png')"></div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1998442959516348928?s=20" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665585/1_an7kga.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665585/1_an7kga.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1871219566057308435?s=20" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/3_ffrgab.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/3_ffrgab.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marquee-container opacity-0 z-10 mt-8" id="marqueeSection2">
+                <p class="font-sync text-[8px] tracking-[1em] text-gray-600 mb-4 ml-8 text-right mr-12 uppercase">Recent Visuals</p>
+                <div class="marquee-track-reverse" id="marqueeTrack2">
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1879525508653941122?s=20" style="background-image: url('7.jpg')"></div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2012952307152171365?s=20" data-video="6.mp4">
+                        <video src="6.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1979594472213159936?s=20" style="background-image: url('8.jpg')"></div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1807447910818210038?s=20" data-video="8.mp4">
+                        <video src="8.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2008613449786683534?s=20" style="background-image: url('9.jpg')"></div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0" data-video="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/7_xgc8nd.mp4">
+                        <video src="https://res.cloudinary.com/dlgpz1ydo/video/upload/v1773665584/7_xgc8nd.mp4" autoplay muted loop playsinline class="w-full h-full object-cover pointer-events-none"></video>
+                    </div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/2017565643827261448?s=20" style="background-image: url('10.jpg')"></div>
+                    
+                    <div class="project-card" onclick="expandProject(this)" data-link="https://x.com/MohdSarim0/status/1879525508653941122?s=20" style="background-image: url('7.jpg')"></div>
+                </div>
+            </div>
+
+            <div class="py-12 opacity-20 z-10 text-center w-full">
+                <p class="font-sync text-[9px] tracking-[1.5em]">EREN / SARIMBBY © 2026 </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(glow, { x: e.clientX, y: e.clientY, duration: 0.6 });
+        });
+
+        document.querySelectorAll('button, a, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => gsap.to(cursor, { scale: 5, background: 'rgba(168, 85, 247, 0.3)' }));
+            el.addEventListener('mouseleave', () => gsap.to(cursor, { scale: 1, background: 'white' }));
+        });
+
+        function unlock() {
+            const tl = gsap.timeline();
+            tl.to('#gate-ui', { opacity: 0, duration: 0.6, pointerEvents: 'none' })
+              .to('#doorLeft', { x: '-100%', duration: 1.4, ease: 'expo.inOut' }, '-=0.2')
+              .to('#doorRight', { x: '100%', duration: 1.4, ease: 'expo.inOut' }, '<')
+              .set('#main-content', { visibility: 'visible', opacity: 1 }, '-=0.8')
+              .from('#mainTitle', { y: 100, opacity: 0, duration: 1.2, ease: "power4.out" }, '-=0.6')
+              .to('#heroDetails', { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, '-=0.4')
+              .to('#marqueeSection1, #marqueeSection2', { opacity: 1, duration: 1.5, stagger: 0.3, ease: "power2.out" }, '-=0.2')
+              .set('body', { overflowY: 'auto' });
+        }
+
+        function expandProject(card) {
+            const videoSrc = card.getAttribute('data-video');
+            const link = card.getAttribute('data-link');
+            const expandedImg = document.getElementById('expanded-img');
+            const expandedVid = document.getElementById('expanded-video');
+            
+            expandedImg.classList.add('hidden');
+            expandedVid.classList.add('hidden');
+
+            if (videoSrc) {
+                expandedVid.src = videoSrc;
+                expandedVid.classList.remove('hidden');
+            } else {
+                const bgImg = card.style.backgroundImage.slice(5, -2).replace(/"/g, "");
+                expandedImg.src = bgImg;
+                expandedImg.classList.remove('hidden');
+                
+                expandedImg.onerror = function() {
+                    this.src = "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=800";
+                };
+            }
+            
+            document.getElementById('project-link').href = link;
+            const view = document.getElementById('expanded-view');
+            view.style.display = 'flex';
+            gsap.fromTo(view, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+            gsap.from('#expanded-img, #expanded-video', { scale: 0.8, opacity: 0, duration: 0.6, ease: "back.out(1.7)" });
+        }
+
+        function closeExpanded() {
+            const view = document.getElementById('expanded-view');
+            const expandedVid = document.getElementById('expanded-video');
+            gsap.to(view, { opacity: 0, duration: 0.3, onComplete: () => {
+                view.style.display = 'none';
+                expandedVid.src = ""; 
+            }});
+        }
+
+        function showContact() {
+            const modal = document.getElementById('contact-modal');
+            modal.style.display = 'flex';
+            gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+            gsap.from(modal.children[0], { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" });
+        }
+
+        function closeContact() {
+            const modal = document.getElementById('contact-modal');
+            gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => {
+                modal.style.display = 'none';
+            }});
+        }
+
+        function showExperience() {
+            const modal = document.getElementById('experience-modal');
+            modal.style.display = 'flex';
+            gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+            gsap.from(modal.children[0], { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" });
+        }
+
+        function closeExperience() {
+            const modal = document.getElementById('experience-modal');
+            gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => {
+                modal.style.display = 'none';
+            }});
+        }
+    </script>
+</body>
+</html>
